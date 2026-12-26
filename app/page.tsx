@@ -7,7 +7,7 @@ import { FaqList } from "@/components/FaqList";
 import { ServiceSkyline } from "@/components/ServiceSkyline";
 import { companyFaqs } from "@/lib/faqs";
 import { guides } from "@/lib/guides";
-import { photos } from "@/lib/photos";
+import { photos, type PhotoName } from "@/lib/photos";
 import { getService } from "@/lib/services";
 import { site, steps } from "@/lib/site";
 
@@ -16,19 +16,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const problemGroups = [
-  { heading: "Something has stopped working", slugs: ["air-conditioning", "electrical", "plumbing", "electromechanical"] },
-  { heading: "Something is worn or damaged", slugs: ["plastering", "tiling", "carpentry-flooring"] },
-  { heading: "The space needs a new look", slugs: ["painting", "wallpaper", "engraving-ornamentation"] },
+const problemGroups: { heading: string; items: [slug: string, photo: PhotoName][] }[] = [
+  { heading: "Something has stopped working", items: [["air-conditioning", "acOutdoorUnit"], ["electrical", "electricalTools"], ["plumbing", "tapRepair"], ["electromechanical", "multimeter"]] },
+  { heading: "Something is worn or damaged", items: [["plastering", "plastering"], ["tiling", "stoneTiling"], ["carpentry-flooring", "woodFlooring"]] },
+  { heading: "The space needs a new look", items: [["painting", "wallFinishing"], ["wallpaper", "ceilingWork"], ["engraving-ornamentation", "woodworkBench"]] },
 ];
 
-const clients = [
-  ["Homes", "Villas and apartments, from one faulty socket to repainting before a move."],
-  ["Offices and shops", "Repairs and upkeep planned to keep disruption to your business low."],
-  ["Warehouses and facilities", "Ventilation, pumps, motors and control panels, along with the building itself."],
+const clients: [name: string, text: string, photo: PhotoName][] = [
+  ["Homes", "Villas and apartments, from one faulty socket to repainting before a move.", "toolbox"],
+  ["Offices and shops", "Repairs and upkeep planned to keep disruption to your business low.", "acCeilingUnit"],
+  ["Warehouses and facilities", "Ventilation, pumps, motors and control panels, along with the building itself.", "controlPanel"],
 ];
 
-const [leadGuide, ...otherGuides] = guides;
 const homeFaqs = [0, 2, 4, 3].map((i) => companyFaqs[i]);
 
 export default function Home() {
@@ -60,13 +59,13 @@ export default function Home() {
         <div className="wrap">
           <h2>What needs fixing?</h2>
           <div className="problems__groups">
-            {problemGroups.map(({ heading, slugs }) => (
+            {problemGroups.map(({ heading, items }) => (
               <div key={heading}>
                 <h3>{heading}</h3>
-                <ul>
-                  {slugs.map((slug) => {
+                <ul className={`photo-row photo-row--${items.length}`}>
+                  {items.map(([slug, photo]) => {
                     const s = getService(slug)!;
-                    return <li key={slug}><Link href={`/services/${slug}`}><strong>{s.problem}</strong><span>{s.short}</span></Link></li>;
+                    return <li key={slug}><Link href={`/services/${slug}`}><Image src={photos[photo].src} alt="" placeholder="blur" sizes="(max-width: 960px) 50vw, 420px" /><strong>{s.problem}</strong><span>{s.short}</span></Link></li>;
                   })}
                 </ul>
               </div>
@@ -77,10 +76,21 @@ export default function Home() {
 
       <section className="wrap clients">
         <h2>Who we work for</h2>
-        <dl>{clients.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+        <ul className="photo-row photo-row--3">
+          {clients.map(([name, text, photo]) => (
+            <li key={name}>
+              <Image src={photos[photo].src} alt={photos[photo].alt} placeholder="blur" sizes="(max-width: 960px) 100vw, 420px" />
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="approach">
+      <div className="city">
+        <Image src={photos.dubaiSkyline.src} alt={photos.dubaiSkyline.alt} fill placeholder="blur" sizes="100vw" />
+      </div>
+      <section className="approach approach--on-city">
         <div className="wrap">
           <h2>How a job runs</h2>
           <ol>{steps.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
@@ -89,18 +99,21 @@ export default function Home() {
 
       <section className="wrap home-guides">
         <h2>Try this before you call</h2>
-        <div className="home-guides__grid">
-          <Link href={`/guides/${leadGuide.slug}`} className="home-guides__lead">
-            <Image src={photos[leadGuide.photo].src} alt={photos[leadGuide.photo].alt} placeholder="blur" sizes="(max-width: 960px) 100vw, 620px" />
-            <strong>{leadGuide.title}</strong>
-            <span>{leadGuide.description}</span>
-          </Link>
-          <ul>{otherGuides.map((g) => <li key={g.slug}><Link href={`/guides/${g.slug}`}><strong>{g.title}</strong><span>{g.description}</span></Link></li>)}</ul>
-        </div>
+        <ul className="home-guides__grid">
+          {guides.map((g) => (
+            <li key={g.slug}>
+              <Link href={`/guides/${g.slug}`}>
+                <Image src={photos[g.photo].src} alt="" placeholder="blur" sizes="(max-width: 600px) 100vw, 620px" />
+                <strong>{g.title}</strong>
+                <span>{g.description}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="wrap split">
-        <div><h2>Common questions</h2><p><Link href="/faq">Read all questions and answers</Link></p></div>
+        <div><h2>Common questions</h2><p><Link href="/faq">Read all questions and answers</Link></p><Image className="split__photo" src={photos.technician.src} alt={photos.technician.alt} placeholder="blur" sizes="(max-width: 960px) 100vw, 400px" /></div>
         <FaqList faqs={homeFaqs} />
       </section>
     </>

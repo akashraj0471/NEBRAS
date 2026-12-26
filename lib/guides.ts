@@ -57,7 +57,7 @@ export const guides: Guide[] = [
     title: "Cracks in walls: which are harmless and which need attention",
     description: "How to tell a cosmetic plaster crack from one that needs an engineer, and how to monitor and repair it.",
     answer: "Hairline cracks in plaster are common and usually cosmetic. Get professional advice if a crack is wider than about 5 mm, is growing, runs diagonally from a door or window, or shows on both sides of the wall. Repair the surface only once you know the crack has stopped moving.",
-    photo: "plastering", services: ["plastering", "painting"], published: "2026-12-25",
+    photo: "wallFinishing", services: ["plastering", "painting"], published: "2026-12-25",
     sections: [
       { heading: "Cracks that are usually cosmetic", points: ["Fine, map-like lines in plaster that has dried and shrunk", "Straight, thin lines where two materials meet, such as a block wall and a concrete column", "Small cracks above doors that don’t change over the months"] },
       { heading: "Cracks that need advice", text: ["These can point to movement in the building. Ask a structural engineer before any cosmetic work starts, and tell building management if you live in an apartment."], points: ["Wider than about 5 mm, or wider at one end than the other", "Diagonal or stepped, especially from the corner of an opening", "Visible on both sides of the same wall", "Together with doors that suddenly stick or floors that slope", "In a beam or column, or with rust stains"] },
@@ -70,7 +70,7 @@ export const guides: Guide[] = [
     title: "Property maintenance checklist for Dubai homes and offices",
     description: "What to check monthly, before summer, after summer and once a year in a Dubai home or office.",
     answer: "Check AC filters, drains and visible pipes every month. Service the AC and test pumps before summer. After summer, inspect outdoor paint, sealant and roof drains before the rainy months. Once a year, have electrical fittings, grout, doors and wood floors looked over.",
-    photo: "acFilter", services: ["air-conditioning", "plumbing", "electrical", "carpentry-flooring"], published: "2026-12-25",
+    photo: "toolbox", services: ["air-conditioning", "plumbing", "electrical", "carpentry-flooring"], published: "2026-12-25",
     sections: [
       { heading: "Every month", points: ["Look at AC filters, and clean them if they are dusty", "Run water in sinks and showers you rarely use, so drains don’t dry out and smell", "Look under sinks and around the water heater for drips", "Press the test button on the earth leakage breaker, if your board has one"] },
       { heading: "Before summer, around March and April", points: ["Have the AC serviced, including the drain line and outdoor unit", "Check door and window seals, which keep cool air in", "Test water pumps and listen for new noises", "Clean ventilation fans and grilles"] },

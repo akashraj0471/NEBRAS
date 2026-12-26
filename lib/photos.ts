@@ -15,6 +15,10 @@ import multimeter from "@/images/multimeter.jpg";
 import plastering from "@/images/plastering.jpg";
 import carpentryTools from "@/images/carpentry-tools.jpg";
 import woodFlooring from "@/images/wood-flooring.jpg";
+import acOutdoorUnit from "@/images/ac-outdoor-unit.jpg";
+import toolbox from "@/images/toolbox.jpg";
+import technician from "@/images/technician.jpg";
+import dubaiSkyline from "@/images/dubai-skyline.jpg";
 
 export const photos = {
   socket: { src: socket, alt: "Hands fitting a wall socket with a screwdriver" },
@@ -34,6 +38,10 @@ export const photos = {
   plastering: { src: plastering, alt: "Worker levelling a plastered wall" },
   carpentryTools: { src: carpentryTools, alt: "Drill, hammer and screws beside a timber board" },
   woodFlooring: { src: woodFlooring, alt: "Gloved hand driving a screw into wood flooring" },
+  acOutdoorUnit: { src: acOutdoorUnit, alt: "Gauges connected to an outdoor AC unit" },
+  toolbox: { src: toolbox, alt: "Technician with a toolbox beside an open kitchen sink cabinet" },
+  technician: { src: technician, alt: "Technician in orange gloves working on machinery" },
+  dubaiSkyline: { src: dubaiSkyline, alt: "Downtown Dubai at dawn" },
 } as const;
 
 export type PhotoName = keyof typeof photos;
